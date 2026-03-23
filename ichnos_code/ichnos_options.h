@@ -11,9 +11,9 @@ namespace po = boost::program_options;
 
 namespace ICHNOS
 {
-    /*!
-     * VelType is a list of velocity field types
-     */
+	/*!
+	 * VelType is a list of velocity field types
+	 */
 	enum class VelType
 	{
 		DETRM,	/// The velocity is deterministic
@@ -34,9 +34,9 @@ namespace ICHNOS
 		// vtMap.insert(std::pair<VelType, std::string>(VelType::Cloud3d, "Cloud3d"));
 		// vtMap.insert(std::pair<VelType, std::string>(VelType::STEADY, "STEADY"));
 		// vtMap.insert(std::pair<VelType, std::string>(VelType::TRANS, "TRANS"));
-        vtMap.insert(std::pair<VelType, std::string>(VelType::DETRM, "DETRM"));
+		vtMap.insert(std::pair<VelType, std::string>(VelType::DETRM, "DETRM"));
 		vtMap.insert(std::pair<VelType, std::string>(VelType::STOCH, "STOCH"));
-        vtMap.insert(std::pair<VelType, std::string>(VelType::RWPT, "RWPT"));
+		vtMap.insert(std::pair<VelType, std::string>(VelType::RWPT, "RWPT"));
 		it = vtMap.find(vt);
 		if (it != vtMap.end())
 			return it->second;
@@ -45,11 +45,11 @@ namespace ICHNOS
 			return "INVALID";
 		}
 	}
-    /*!
-     * A utility function that converts a string to VelType enumeration
-     * @param vt the string to convert
-     * @return The corresponing enumeration. Retunds VelType::INVALID if the input is not recognized
-     */
+	/*!
+	 * A utility function that converts a string to VelType enumeration
+	 * @param vt the string to convert
+	 * @return The corresponing enumeration. Retunds VelType::INVALID if the input is not recognized
+	 */
 	VelType castVelType2Enum(std::string vt)
 	{
 		std::map<std::string, VelType> vtMap;
@@ -57,9 +57,9 @@ namespace ICHNOS
 		// vtMap.insert(std::pair<std::string, VelType>("Cloud3d", VelType::Cloud3d));
 		// vtMap.insert(std::pair<std::string, VelType>("STEADY", VelType::STEADY));
 		// vtMap.insert(std::pair<std::string, VelType>("TRANS", VelType::TRANS));
-        vtMap.insert(std::pair<std::string, VelType>("DETRM", VelType::DETRM));
+		vtMap.insert(std::pair<std::string, VelType>("DETRM", VelType::DETRM));
 		vtMap.insert(std::pair<std::string, VelType>("STOCH", VelType::STOCH));
-        vtMap.insert(std::pair<std::string, VelType>("RWPT", VelType::RWPT));
+		vtMap.insert(std::pair<std::string, VelType>("RWPT", VelType::RWPT));
 		it = vtMap.find(vt);
 		if (it != vtMap.end())
 			return it->second;
@@ -69,56 +69,56 @@ namespace ICHNOS
 		}
 	}
 
-    /*!
-     * @brief XYZType is a list of support structure types
-     */
+	/*!
+	 * @brief XYZType is a list of support structure types
+	 */
 	enum class XYZType
 	{
-	    CLOUD,
-	    MESH2D,
-	    INVALID
+		CLOUD,
+		MESH2D,
+		INVALID
 	};
 
-    /*!
-     * Converts the XYZType to string
-     * @param xyzt
-     * @return the XYZType in string format
-     */
+	/*!
+	 * Converts the XYZType to string
+	 * @param xyzt
+	 * @return the XYZType in string format
+	 */
 	std::string castXYZType2String(XYZType xyzt)
 	{
 		std::map<XYZType, std::string> xyztMap;
 		std::map<XYZType, std::string>::iterator it;
 		// vtMap.insert(std::pair<VelType, std::string>(VelType::Cloud3d, "Cloud3d"));
-	    xyztMap.insert(std::pair<XYZType, std::string>(XYZType::CLOUD, "CLOUD"));
-        xyztMap.insert(std::pair<XYZType, std::string>(XYZType::MESH2D, "MESH2D"));
-	    it = xyztMap.find(xyzt);
-	    if (it != xyztMap.end())
-	        return it->second;
+		xyztMap.insert(std::pair<XYZType, std::string>(XYZType::CLOUD, "CLOUD"));
+		xyztMap.insert(std::pair<XYZType, std::string>(XYZType::MESH2D, "MESH2D"));
+		it = xyztMap.find(xyzt);
+		if (it != xyztMap.end())
+			return it->second;
 		else
 		{
-	        return "INVALID";
-	    }
+			return "INVALID";
+		}
 	}
 
-    /*!
-     * Converts the string into XYZType
-     * @param xyzt The string to convert
-     * @return Output type
-     */
+	/*!
+	 * Converts the string into XYZType
+	 * @param xyzt The string to convert
+	 * @return Output type
+	 */
 	XYZType castXYZType2Enum(std::string xyzt)
 	{
 		std::map<std::string, XYZType> xyztMap;
 		std::map<std::string, XYZType>::iterator it;
 		// vtMap.insert(std::pair<std::string, VelType>("Cloud3d", VelType::Cloud3d));
-	    xyztMap.insert(std::pair<std::string, XYZType>("CLOUD", XYZType::CLOUD));
-        xyztMap.insert(std::pair<std::string, XYZType>("MESH2D", XYZType::MESH2D));
-	    it = xyztMap.find(xyzt);
-	    if (it != xyztMap.end())
-	        return it->second;
+		xyztMap.insert(std::pair<std::string, XYZType>("CLOUD", XYZType::CLOUD));
+		xyztMap.insert(std::pair<std::string, XYZType>("MESH2D", XYZType::MESH2D));
+		it = xyztMap.find(xyzt);
+		if (it != xyztMap.end())
+			return it->second;
 		else
 		{
-	        return XYZType::INVALID;
-	    }
+			return XYZType::INVALID;
+		}
 	}
 
 	/*! \brief The main class that defines all the options
@@ -127,11 +127,22 @@ namespace ICHNOS
 	class options
 	{
 	public:
-	    /*!
-	     * The constructor of the option class
-	     * @param world_in is the mpi communicator
-	     */
-		options(boost::mpi::communicator& world_in);
+		/*!
+		 * The constructor of the option class
+		 * @param world_in is the mpi communicator
+		 */
+		// options(boost::mpi::communicator &world_in);
+
+		/*!
+		 * 内存模式的构造函数，直接设置选项而不读取配置文件
+		 * 用于将 Ichnos 与外部求解器（如 FVM）集成，避免文件 I/O
+		 * @param world_in MPI 通信器，用于并行计算
+		 * @param vtype 速度场类型（DETRM 或 STOCH）
+		 * @param xyztype 支持结构类型（CLOUD 或 MESH2D）
+		 * @param popt 粒子跟踪相关的选项结构体
+		 * @param dopt 域相关的选项结构体
+		 */
+		options(boost::mpi::communicator &world_in, VelType vtype, XYZType xyztype, ParticleOptions popt, DomainOptions dopt);
 
 		/*!
 		 * Reads the input arguments to the main program.
@@ -153,24 +164,24 @@ namespace ICHNOS
 			return velocityFieldFileName;
 		}
 
-        /// A container of the particle tracking related options
+		/// A container of the particle tracking related options
 		ParticleOptions Popt;
-        /// A container of the domain related options
+		/// A container of the domain related options
 		DomainOptions Dopt;
-        /// Indicates whether the program should rather particles from files or do particle tracking
+		/// Indicates whether the program should rather particles from files or do particle tracking
 		bool gatherMode = false;
-        /// Number of processors. This should set automatically.
+		/// Number of processors. This should set automatically.
 		int nproc = 0;
-        /// The number of iterations during the gather mode. This is set also from the input files
+		/// The number of iterations during the gather mode. This is set also from the input files
 		int niter = 0;
 
-        /// The velocity field type
+		/// The velocity field type
 		VelType velocityFieldType;
-        /// The support structure type
+		/// The support structure type
 		XYZType xyztype;
 		/// The version of the code
 		std::string Version;
-		
+
 	private:
 		boost::mpi::communicator world; /// A reference to the mpi communicator
 		// bool bIsMultiThreaded = true;
@@ -178,25 +189,41 @@ namespace ICHNOS
 		std::string velocityFieldFileName;
 	};
 
-	options::options(boost::mpi::communicator& world_in)
-		:
-		world(world_in)
+	// options::options(boost::mpi::communicator &world_in)
+	// 	: world(world_in)
+	// {
+	// 	Version = "0.5.07";
+	// }
+
+	options::options(boost::mpi::communicator &world_in, VelType vtype, XYZType xyztype, ParticleOptions popt, DomainOptions dopt)
+		: world(world_in),
+		  velocityFieldType(vtype),
+		  xyztype(xyztype),
+		  Popt(popt),
+		  Dopt(dopt)
 	{
-        Version = "0.5.07";
+		// 设置版本号
+		Version = "0.5.07";
+
+		// 设置默认值（内存模式下不需要从文件读取）
+		gatherMode = false;	  // 不使用 gather 模式
+		nproc = world.size(); // MPI 进程数
+		niter = 0;			  // 迭代次数，内存模式下设为 0
+
+		// 同步域选项中的线程设置
+		Dopt.RunAsThread = Popt.RunAsThread;
+		Dopt.myRank = world.rank();
+		Dopt.nProc = world.size();
+
+		// 其他必要的初始化（如果需要）
+		// 这里可以添加更多默认设置，但目前保持最小化
 	}
-    
+
 	bool options::readInput(int argc, char *argv[])
 	{
 		// Command line options
 		po::options_description commandLineOptions("Command line options");
-		commandLineOptions.add_options()
-			("version,v", "print version information")
-			("help,h", "Get a list of options in the configuration file")
-			("config,c", po::value<std::string >(), "Set configuration file")
-			("gather,g", "Triggers the gather mode. The configuration file is still needed")
-			("nproc,n", po::value<int>(), "number of processors (used in gather mode only)")
-			("iter,i", po::value<int>(), "number of iterations (used in gather mode only)")
-			;
+		commandLineOptions.add_options()("version,v", "print version information")("help,h", "Get a list of options in the configuration file")("config,c", po::value<std::string>(), "Set configuration file")("gather,g", "Triggers the gather mode. The configuration file is still needed")("nproc,n", po::value<int>(), "number of processors (used in gather mode only)")("iter,i", po::value<int>(), "number of iterations (used in gather mode only)");
 
 		po::variables_map vm_cmd;
 
@@ -233,72 +260,38 @@ namespace ICHNOS
 		po::options_description config_options("Configuration file options");
 		config_options.add_options()
 			// Velocity Options
-			("Velocity.XYZType", po::value<std::string>(), "Type of point coordinates e.g CLOUD/MESH2D")
-			("Velocity.Type", po::value<std::string>(), "Type of velocity. (DETRM, STOCH or RWPT(experimental))")
-			("Velocity.ConfigFile", po::value<std::string >(), "Set configuration file for the velocity field")
+			("Velocity.XYZType", po::value<std::string>(), "Type of point coordinates e.g CLOUD/MESH2D")("Velocity.Type", po::value<std::string>(), "Type of velocity. (DETRM, STOCH or RWPT(experimental))")("Velocity.ConfigFile", po::value<std::string>(), "Set configuration file for the velocity field")
 
 			// Domain options
-			("Domain.Outline", po::value<std::string >(), "A filename that contains the vertices of the outline polygon")
-			("Domain.TopFile", po::value<std::string >(), "A filename with the point cloud of the top elevation")
+			("Domain.Outline", po::value<std::string>(), "A filename that contains the vertices of the outline polygon")("Domain.TopFile", po::value<std::string>(), "A filename with the point cloud of the top elevation")
 			//("Domain.TopRadius", po::interpolate<double>()->default_value(1000), "Search Radius for top elevation")
 			//("Domain.TopPower", po::interpolate<double>()->default_value(3), "Search Power for top elevation")
-			("Domain.BottomFile", po::value<std::string >(), "A filename with the point cloud of the bottom elevation")
+			("Domain.BottomFile", po::value<std::string>(), "A filename with the point cloud of the bottom elevation")
 			//("Domain.BottomRadius", po::interpolate<double>()->default_value(1000), "Search Radius for bottom elevation")
 			//("Domain.BottomPower", po::interpolate<double>()->default_value(3), "Search Power for bottom elevation")
-			("Domain.ProcessorPolys", po::value<std::string >(), "A filename that contains the coordinates of each processor polygon")
+			("Domain.ProcessorPolys", po::value<std::string>(), "A filename that contains the coordinates of each processor polygon")
 			//("Domain.ExpandedPolys", po::interpolate<std::string >(), "A filename that contains the coordinates of each Expanded polygon")
 
 			// Stopping criteria
-			("StoppingCriteria.MaxIterationsPerStreamline", po::value<int>()->default_value(1000), "Maximum number of steps per streamline")
-			("StoppingCriteria.MaxProcessorExchanges", po::value<int>()->default_value(50), "Maximum number of that a particles are allowed to change processors")
-			("StoppingCriteria.AgeLimit", po::value<double>()->default_value(-1), "If the particle exceed this limit stop particle tracking. Negative means no limit")
-			("StoppingCriteria.StuckIter", po::value<int>()->default_value(10), "After StuckIter exit particle tracking")
-            ("StoppingCriteria.AttractFile", po::value<std::string >(), "A filename that contains the particle attractors")
-            ("StoppingCriteria.AttractRadius", po::value<double>()->default_value(50), "Particles closer to this distance will be captured from attractors")
+			("StoppingCriteria.MaxIterationsPerStreamline", po::value<int>()->default_value(1000), "Maximum number of steps per streamline")("StoppingCriteria.MaxProcessorExchanges", po::value<int>()->default_value(50), "Maximum number of that a particles are allowed to change processors")("StoppingCriteria.AgeLimit", po::value<double>()->default_value(-1), "If the particle exceed this limit stop particle tracking. Negative means no limit")("StoppingCriteria.StuckIter", po::value<int>()->default_value(10), "After StuckIter exit particle tracking")("StoppingCriteria.AttractFile", po::value<std::string>(), "A filename that contains the particle attractors")("StoppingCriteria.AttractRadius", po::value<double>()->default_value(50), "Particles closer to this distance will be captured from attractors")
 
 			// Step configuration
-			("StepConfig.Method", po::value<std::string >(), "Method for stepping")
-			("StepConfig.Direction", po::value<double>()->default_value(1), "Backward or forward particle tracking")
-			("StepConfig.StepSize", po::value<double>()->default_value(1), "Step Size in units of length")
-            ("StepConfig.StepSizeTime", po::value<double>()->default_value(10000), "Step Size in units of time")
-            ("StepConfig.nSteps", po::value<double>()->default_value(4.0), "The number of steps to take within the BBox or the element")
-            ("StepConfig.nStepsTime", po::value<double>()->default_value(2.0), "The number of steps to take within a time step")
-			("StepConfig.minExitStepSize", po::value<double>()->default_value(0.1), "Minimum Step Size at the exit")
-            //("StepConfig.UpdateStepSize", po::interpolate<int>()->default_value(1), "Update step size wrt bbox")
+			("StepConfig.Method", po::value<std::string>(), "Method for stepping")("StepConfig.Direction", po::value<double>()->default_value(1), "Backward or forward particle tracking")("StepConfig.StepSize", po::value<double>()->default_value(1), "Step Size in units of length")("StepConfig.StepSizeTime", po::value<double>()->default_value(10000), "Step Size in units of time")("StepConfig.nSteps", po::value<double>()->default_value(4.0), "The number of steps to take within the BBox or the element")("StepConfig.nStepsTime", po::value<double>()->default_value(2.0), "The number of steps to take within a time step")("StepConfig.minExitStepSize", po::value<double>()->default_value(0.1), "Minimum Step Size at the exit")
+			//("StepConfig.UpdateStepSize", po::interpolate<int>()->default_value(1), "Update step size wrt bbox")
 
 			// Adaptive Step configurations
 
-			("AdaptStep.MaxStepSize", po::value<double>()->default_value(2), "Maximum Step Size in units of length")
-			("AdaptStep.MinStepSize", po::value<double>()->default_value(0.1), "Minimum Step Size in units of length")
-			("AdaptStep.IncreaseRateChange", po::value<double>()->default_value(1.5), "Maximum Step Size in units of length")
-			("AdaptStep.LimitUpperDecreaseStep", po::value<double>()->default_value(0.75), "Upper limit of decrease step size")
-			("AdaptStep.Tolerance", po::value<double>()->default_value(0.1), "Tolerance when the RK45 is used")
+			("AdaptStep.MaxStepSize", po::value<double>()->default_value(2), "Maximum Step Size in units of length")("AdaptStep.MinStepSize", po::value<double>()->default_value(0.1), "Minimum Step Size in units of length")("AdaptStep.IncreaseRateChange", po::value<double>()->default_value(1.5), "Maximum Step Size in units of length")("AdaptStep.LimitUpperDecreaseStep", po::value<double>()->default_value(0.75), "Upper limit of decrease step size")("AdaptStep.Tolerance", po::value<double>()->default_value(0.1), "Tolerance when the RK45 is used")
 
-            ("PECE.Order", po::value<int>()->default_value(2), "Number of PECE iterations")
-            ("PECE.Tolerance", po::value<double>()->default_value(0.1), "Tolerance of the PECE method")
-
+				("PECE.Order", po::value<int>()->default_value(2), "Number of PECE iterations")("PECE.Tolerance", po::value<double>()->default_value(0.1), "Tolerance of the PECE method")
 
 			// InputOutput
-			("InputOutput.ParticleFile", po::value<std::string >(), "A filename with the initial positions of particles")
-			("InputOutput.WellFile", po::value<std::string >(), "A filename with the well locations")
-			("InputOutput.OutputFile", po::value<std::string >(), "Prefix for the output file")
-            ("InputOutput.PrintH5", po::value<int>()->default_value(0), "Print output as hdf5")
-            ("InputOutput.PrintASCII", po::value<int>()->default_value(1), "Print output as ASCII")
-            ("InputOutput.Pprecision", po::value<int>()->default_value(3), "Printing precision for Position (ASCII only)")
-            ("InputOutput.Vprecision", po::value<int>()->default_value(6), "Printing precision for Velocity (ASCII only)")
-            ("InputOutput.Tprecision", po::value<int>()->default_value(3), "Printing precision for Time (ASCII only)")
-			("InputOutput.ParticlesInParallel", po::value<int>()->default_value(1000), "Maximum number run in parallel")
-			("InputOutput.GatherOneFile", po::value<int>()->default_value(1), "Put all streamlines into one file")
+			("InputOutput.ParticleFile", po::value<std::string>(), "A filename with the initial positions of particles")("InputOutput.WellFile", po::value<std::string>(), "A filename with the well locations")("InputOutput.OutputFile", po::value<std::string>(), "Prefix for the output file")("InputOutput.PrintH5", po::value<int>()->default_value(0), "Print output as hdf5")("InputOutput.PrintASCII", po::value<int>()->default_value(1), "Print output as ASCII")("InputOutput.Pprecision", po::value<int>()->default_value(3), "Printing precision for Position (ASCII only)")("InputOutput.Vprecision", po::value<int>()->default_value(6), "Printing precision for Velocity (ASCII only)")("InputOutput.Tprecision", po::value<int>()->default_value(3), "Printing precision for Time (ASCII only)")("InputOutput.ParticlesInParallel", po::value<int>()->default_value(1000), "Maximum number run in parallel")("InputOutput.GatherOneFile", po::value<int>()->default_value(1), "Put all streamlines into one file")
 
 			// Other
-			("Other.Nrealizations", po::value<int>()->default_value(1), "Number of realizations")
-            ("Other.nThreads", po::value<int>()->default_value(1), "Number of threads")
-            ("Other.RunAsThread", po::value<int>()->default_value(0), "Run multi Core as multi-Thread")
-			("Other.Version", po::value<std::string >(), "The version of the Ichnos. (Check ichnos.exe -v)")
-            ("Other.OutFreq", po::value<double>()->default_value(0.0), "Show progress every x % of particles. Set 0 to deactivate")
-            ("Other.PrintVex", po::value<int>()->default_value(0.0), "Print points to console output as vex code")
+			("Other.Nrealizations", po::value<int>()->default_value(1), "Number of realizations")("Other.nThreads", po::value<int>()->default_value(1), "Number of threads")("Other.RunAsThread", po::value<int>()->default_value(0), "Run multi Core as multi-Thread")("Other.Version", po::value<std::string>(), "The version of the Ichnos. (Check ichnos.exe -v)")("Other.OutFreq", po::value<double>()->default_value(0.0), "Show progress every x % of particles. Set 0 to deactivate")("Other.PrintVex", po::value<int>()->default_value(0.0), "Print points to console output as vex code")
 
-		;
+			;
 
 		if (vm_cmd.count("help"))
 		{
@@ -332,22 +325,22 @@ namespace ICHNOS
 				{ // Other
 					if (!vm_cfg.count("Other.Version"))
 					{
-                        std::cout << "Version is not specified!. The current version is " << Version << std::endl;
-                        return false;
-                    }
-                    std::string user_version = vm_cfg["Other.Version"].as<std::string>();
+						std::cout << "Version is not specified!. The current version is " << Version << std::endl;
+						return false;
+					}
+					std::string user_version = vm_cfg["Other.Version"].as<std::string>();
 					if (Version.compare(user_version) != 0)
 					{
-                        std::cout << "Mismatch between code version (" << Version << ") and Input file version (" << user_version << ")" << std::endl;
-                        return false;
-                    }
-                    Popt.Nrealizations = vm_cfg["Other.Nrealizations"].as<int>();
-                    Popt.Nthreads = vm_cfg["Other.nThreads"].as<int>();
-                    Popt.RunAsThread = vm_cfg["Other.RunAsThread"].as<int>() != 0;
-                    Dopt.RunAsThread = Popt.RunAsThread;
-                    Popt.OutputFrequency = vm_cfg["Other.OutFreq"].as<double>();
+						std::cout << "Mismatch between code version (" << Version << ") and Input file version (" << user_version << ")" << std::endl;
+						return false;
+					}
+					Popt.Nrealizations = vm_cfg["Other.Nrealizations"].as<int>();
+					Popt.Nthreads = vm_cfg["Other.nThreads"].as<int>();
+					Popt.RunAsThread = vm_cfg["Other.RunAsThread"].as<int>() != 0;
+					Dopt.RunAsThread = Popt.RunAsThread;
+					Popt.OutputFrequency = vm_cfg["Other.OutFreq"].as<double>();
 					Popt.printVex = vm_cfg["Other.PrintVex"].as<int>() != 0;
-                }
+				}
 
 				{ // Velocity Options
 					velocityFieldType = castVelType2Enum(vm_cfg["Velocity.Type"].as<std::string>());
@@ -360,8 +353,8 @@ namespace ICHNOS
 					xyztype = castXYZType2Enum(vm_cfg["Velocity.XYZType"].as<std::string>());
 					if (xyztype == XYZType::INVALID)
 					{
-					    std::cout << vm_cfg["Velocity.XYZType"].as<std::string>() << " is an invalid XYZ type" << std::endl;
-					    return false;
+						std::cout << vm_cfg["Velocity.XYZType"].as<std::string>() << " is an invalid XYZ type" << std::endl;
+						return false;
 					}
 
 					velocityFieldFileName = vm_cfg["Velocity.ConfigFile"].as<std::string>();
@@ -390,18 +383,18 @@ namespace ICHNOS
 					Popt.MaxProcessorExchanges = vm_cfg["StoppingCriteria.MaxProcessorExchanges"].as<int>();
 					Popt.AgeLimit = vm_cfg["StoppingCriteria.AgeLimit"].as<double>();
 					Popt.StuckIterations = vm_cfg["StoppingCriteria.StuckIter"].as<int>();
-                    Dopt.AttractorsFile = vm_cfg["StoppingCriteria.AttractFile"].as<std::string>();
-                    Dopt.AttractRadius = vm_cfg["StoppingCriteria.AttractRadius"].as<double>();
-                    Dopt.AttractRadius = Dopt.AttractRadius * Dopt.AttractRadius;
+					Dopt.AttractorsFile = vm_cfg["StoppingCriteria.AttractFile"].as<std::string>();
+					Dopt.AttractRadius = vm_cfg["StoppingCriteria.AttractRadius"].as<double>();
+					Dopt.AttractRadius = Dopt.AttractRadius * Dopt.AttractRadius;
 				}
 
 				{ // Step configuration
 					SolutionMethods method = castMethod2Enum(vm_cfg["StepConfig.Method"].as<std::string>());
 					if (method == SolutionMethods::INVALID)
 					{
-                        std::cout << "Invalid StepConfig Method" << std::endl;
-                        return false;
-                    }
+						std::cout << "Invalid StepConfig Method" << std::endl;
+						return false;
+					}
 					else
 					{
 						Popt.method = method;
@@ -416,14 +409,14 @@ namespace ICHNOS
 					Popt.StepOpt.StepSize = vm_cfg["StepConfig.StepSize"].as<double>();
 					Popt.StepOpt.StepSizeTime = vm_cfg["StepConfig.StepSizeTime"].as<double>();
 					Popt.StepOpt.nSteps = vm_cfg["StepConfig.nSteps"].as<double>();
-                    Popt.StepOpt.nStepsTime = vm_cfg["StepConfig.nStepsTime"].as<double>();
+					Popt.StepOpt.nStepsTime = vm_cfg["StepConfig.nStepsTime"].as<double>();
 					Popt.StepOpt.minExitStepSize = vm_cfg["StepConfig.minExitStepSize"].as<double>();
 
 					// Popt.UpdateStepSize = vm_cfg["StepConfig.UpdateStepSize"].as<int>();
-                    Popt.UpdateStepSize = 1;
+					Popt.UpdateStepSize = 1;
 					if (Popt.method == SolutionMethods::RK45)
 					{
-                        Popt.UpdateStepSize = 0;
+						Popt.UpdateStepSize = 0;
 					}
 				}
 
@@ -446,26 +439,26 @@ namespace ICHNOS
 				}
 
 				{ // PECE options
-                    Popt.PECEOpt.Order = vm_cfg["PECE.Order"].as<int>();
+					Popt.PECEOpt.Order = vm_cfg["PECE.Order"].as<int>();
 					if (Popt.PECEOpt.Order < 2)
 					{
-                        std::cout << "The minimum order for PECE is 2. Setting PECE order = 2" << std::endl;
-                        Popt.PECEOpt.Order = 2;
-                    }
-                    Popt.PECEOpt.Tolerance = vm_cfg["PECE.Tolerance"].as<double>();
-                }
+						std::cout << "The minimum order for PECE is 2. Setting PECE order = 2" << std::endl;
+						Popt.PECEOpt.Order = 2;
+					}
+					Popt.PECEOpt.Tolerance = vm_cfg["PECE.Tolerance"].as<double>();
+				}
 
 				{ // InputOutput
 					Popt.ParticleFile = vm_cfg["InputOutput.ParticleFile"].as<std::string>();
 					Popt.WellFile = vm_cfg["InputOutput.WellFile"].as<std::string>();
 					Popt.OutputFile = vm_cfg["InputOutput.OutputFile"].as<std::string>();
 					Popt.ParticlesInParallel = vm_cfg["InputOutput.ParticlesInParallel"].as<int>();
-                    Popt.printOpt.printH5 = vm_cfg["InputOutput.PrintH5"].as<int>() != 0;
+					Popt.printOpt.printH5 = vm_cfg["InputOutput.PrintH5"].as<int>() != 0;
 					Popt.printOpt.printASCII = vm_cfg["InputOutput.PrintASCII"].as<int>() != 0;
-                    Popt.printOpt.Pprec = vm_cfg["InputOutput.Pprecision"].as<int>();
-                    Popt.printOpt.Vprec = vm_cfg["InputOutput.Vprecision"].as<int>();
-                    Popt.printOpt.Tprec = vm_cfg["InputOutput.Tprecision"].as<int>();
-                }
+					Popt.printOpt.Pprec = vm_cfg["InputOutput.Pprecision"].as<int>();
+					Popt.printOpt.Vprec = vm_cfg["InputOutput.Vprecision"].as<int>();
+					Popt.printOpt.Tprec = vm_cfg["InputOutput.Tprecision"].as<int>();
+				}
 			}
 			catch (std::exception &E)
 			{
